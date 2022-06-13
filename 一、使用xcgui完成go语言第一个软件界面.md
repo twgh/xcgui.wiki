@@ -1,5 +1,5 @@
 ﻿## 一、先获取xcgui库
-```
+```go
 go get github.com/twgh/xcgui
 ```
 ## 二、到网盘下载xcgui.dll
@@ -38,7 +38,7 @@ func main() {
 }
 ```
 ## 五、编译程序
-```
+```go
 go build -ldflags="-s -w -H windowsgui"
 ```
 参数解释：`-H windowsgui`会隐藏黑窗口，`-s -w`去除了符号表和调试信息，这样可以减小软件体积。
@@ -79,3 +79,13 @@ func main() {
 	a.Exit()
 }
 ```
+## 八、如果不想让用户看到运行目录有个dll文件，可以释放到临时目录里
+把下面几句写在app.New上面，xc.SetXcguiPath就是改变dll路径的方法，dll名字也可以自定义。
+
+这样用户就感觉不到dll的存在了，和一个二进制文件也没啥太大区别。
+```go
+dllPath := os.TempDir() + "\\xcgui.dll"
+os.WriteFile(dllPath, dll, 0666)
+xc.SetXcguiPath(dllPath)
+```
+
